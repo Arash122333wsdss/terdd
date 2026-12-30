@@ -13,9 +13,9 @@ public class HubConfig {
     public static final String DEFAULT_ESP32_USER = "admin";
     public static final String DEFAULT_ESP32_PASS = "adminn";
 
-    public static final String DEFAULT_ALARM_IP = "192.168.4.1";
+    public static final String DEFAULT_ALARM_IP = "192.168.1.104";
     public static final String DEFAULT_ALARM_TOKEN = "VTX-9K4M-7P2Q-SEC1";
-    public static final int DEFAULT_EXIT_DELAY_SEC = 30;
+    public static final int DEFAULT_EXIT_DELAY_SEC = 120; // 2 دقیقه پیش‌فرض
     public static final int DEFAULT_SMS_COOLDOWN_SEC = 60;
 
     private static SharedPreferences prefs(Context c) {
@@ -71,7 +71,7 @@ public class HubConfig {
                 .apply();
     }
 
-    // ===== SMS Settings =====
+    // ===== SMS & Call Settings =====
     public static String getPhone1(Context c) {
         return prefs(c).getString("phone_1", "").trim();
     }

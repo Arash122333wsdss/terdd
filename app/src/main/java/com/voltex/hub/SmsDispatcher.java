@@ -15,6 +15,35 @@ public class SmsDispatcher {
         return clean.matches("^(\\+?98|0)?9[0-9]{9}$") || clean.matches("^\\+?[0-9]{8,15}$");
     }
 
+    public static String normalizeLast10(String phone) {
+        if (phone == null) return "";
+        String digits = phone.replaceAll("[^0-9]", "");
+        if (digits.length() > 10) {
+            return digits.substring(digits.length() - 10);
+        }
+        return digits;
+    }
+
+    public static String normalizeDigits(String input) {
+        if (input == null) return "";
+        String out = input.trim();
+        String fa = "۰۱۲۳۴۵۶۷۸۹";
+        String ar = "٠١٢٣٤٥٦٧٨٩";
+        for (int i = 0; i < 10; i++) {
+            out = out.replace(fa.charAt(i), (char) ('0' + i));
+            out = out.replace(ar.charAt(i), (char) ('0' + i));
+        }
+        return out;
+    }
+
+    public static boolean isAuthorizedSender(Context context, String sender) {
+        String sNorm = normalizeLast10(sender);
+        if (sNorm.length() < 8) return false;
+        String p1 = normalizeLast10(HubConfig.getPhone1(context));
+        String p2 = normalizeLast10(HubConfig.getPhone2(context));
+        return (!p1.isEmpty() && sNorm.equals(p1)) || (!p2.isEmpty() && sNorm.equals(p2));
+    }
+
     public static int sendAlertToAll(Context context, String message) {
         String p1 = HubConfig.getPhone1(context);
         String p2 = HubConfig.getPhone2(context);

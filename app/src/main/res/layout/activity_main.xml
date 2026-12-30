@@ -388,7 +388,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- LEFT COLUMN (RTL END): SECURITY ALARM (ESP8266 + SMS) -->
+        <!-- LEFT COLUMN (RTL END): SECURITY ALARM (ESP8266 + SMS + CALL) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -453,7 +453,7 @@
                     android:textSize="10sp" />
             </LinearLayout>
 
-            <!-- SENSOR & SMS SUMMARY -->
+            <!-- SENSOR & SMS/CALL SUMMARY -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
@@ -486,9 +486,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="پیامک: شماره تنظیم نشده"
+                    android:text="پیامک/تماس: شماره تنظیم نشده"
                     android:textColor="@color/text_secondary"
                     android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="کدهای SMS: 20=مسلح | 12=غیرفعال | 15=خاموش هشدار"
+                    android:textColor="@color/voltex_yellow"
+                    android:textSize="10sp" />
             </LinearLayout>
 
             <!-- ALARM CONTROL BUTTONS -->

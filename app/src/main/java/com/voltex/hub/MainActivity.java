@@ -103,7 +103,6 @@ public class MainActivity extends Activity {
 
         PinCrypto.ensureDefaultPin(this);
 
-        // شروع خودکار سرویس پس‌زمینه دزدگیر
         startService(new Intent(this, AlarmService.class));
 
         txtClock = findViewById(R.id.txtClock);
@@ -184,7 +183,6 @@ public class MainActivity extends Activity {
         // جلوگیری از خروج ناخواسته در حالت لانچر
     }
 
-    // ===== SMART LIGHTING (ESP32) =====
     private void toggleLamp(int id) {
         if (!hasLightState) {
             Toast.makeText(this, "در حال اتصال به ESP32...", Toast.LENGTH_SHORT).show();
@@ -280,7 +278,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ===== SECURITY ALARM (ESP8266) =====
     private void sendAlarmCmd(String cmd) {
         Intent i = new Intent(this, AlarmService.class);
         i.setAction(AlarmService.ACTION_SEND_CMD);
@@ -308,7 +305,7 @@ public class MainActivity extends Activity {
             bannerAlarm.setBackgroundResource(R.drawable.bg_alarm_red);
             txtAlarmMode.setText("ALARM TRIGGERED!");
             txtAlarmMode.setTextColor(getResources().getColor(R.color.voltex_red));
-            txtAlarmSub.setText("هشدار امنیتی فعال شده است");
+            txtAlarmSub.setText("پیامک ارسال شد — تماس خودکار فعال");
             txtPirState.setText("سنسور حرکت PIR: حرکت شناسایی شد!");
         } else if ("ARMED".equals(mode)) {
             bannerAlarm.setBackgroundResource(R.drawable.bg_alarm_red);
@@ -340,7 +337,7 @@ public class MainActivity extends Activity {
         String p1 = HubConfig.getPhone1(this);
         String p2 = HubConfig.getPhone2(this);
         String phones = (p1.isEmpty() && p2.isEmpty()) ? "شماره‌ای ثبت نشده" : (p1 + (p2.isEmpty() ? "" : " | " + p2));
-        txtSmsSummary.setText("پیامک: " + AlarmService.getLastSmsStatus() + " (" + phones + ")");
+        txtSmsSummary.setText("پیامک/تماس: " + AlarmService.getLastSmsStatus() + " (" + phones + ")");
     }
 
     private void updateWifiTop() {
@@ -362,7 +359,6 @@ public class MainActivity extends Activity {
         }
     }
 
-    // ===== DIALOGS & ADMIN =====
     private void showEventLogDialog() {
         List<String> events = new AlarmDbHelper(this).getRecentEvents(40);
         if (events.isEmpty()) {
@@ -399,7 +395,7 @@ public class MainActivity extends Activity {
         String[] options = {
                 "تنظیمات لامپ‌ها (ESP32 IP / رمز)",
                 "تنظیمات دزدگیر (ESP8266 IP / توکن / زمان خروج)",
-                "تنظیم شماره‌های پیامک (SMS)",
+                "تنظیم شماره‌های پیامک و تماس",
                 "ارسال پیامک تست",
                 "تغییر رمز مدیر لانچر (PIN)",
                 "تنظیمات Wi-Fi",
@@ -447,10 +443,10 @@ public class MainActivity extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(36, 16, 36, 8);
-        EditText ip = new EditText(this); ip.setHint("IP: 192.168.4.1"); ip.setText(HubConfig.getAlarmIp(this));
+        EditText ip = new EditText(this); ip.setHint("IP: 192.168.1.104"); ip.setText(HubConfig.getAlarmIp(this));
         EditText tok = new EditText(this); tok.setHint("Token"); tok.setText(HubConfig.getAlarmToken(this));
         EditText del = new EditText(this); del.setInputType(InputType.TYPE_CLASS_NUMBER);
-        del.setHint("زمان خروج (ثانیه)"); del.setText(String.valueOf(HubConfig.getExitDelaySec(this)));
+        del.setHint("زمان خروج (ثانیه - پیش‌فرض 120)"); del.setText(String.valueOf(HubConfig.getExitDelaySec(this)));
         l.addView(ip); l.addView(tok); l.addView(del);
 
         new AlertDialog.Builder(this)
@@ -471,15 +467,15 @@ public class MainActivity extends Activity {
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(36, 16, 36, 8);
         EditText p1 = new EditText(this); p1.setInputType(InputType.TYPE_CLASS_PHONE);
-        p1.setHint("شماره اول (مثلاً 0912...)"); p1.setText(HubConfig.getPhone1(this));
+        p1.setHint("شماره اول (پیامک + تماس خودکار)"); p1.setText(HubConfig.getPhone1(this));
         EditText p2 = new EditText(this); p2.setInputType(InputType.TYPE_CLASS_PHONE);
-        p2.setHint("شماره دوم"); p2.setText(HubConfig.getPhone2(this));
+        p2.setHint("شماره دوم (فقط پیامک)"); p2.setText(HubConfig.getPhone2(this));
         EditText cd = new EditText(this); cd.setInputType(InputType.TYPE_CLASS_NUMBER);
         cd.setHint("فاصله هشدار مجدد (ثانیه)"); cd.setText(String.valueOf(HubConfig.getSmsCooldownSec(this)));
         l.addView(p1); l.addView(p2); l.addView(cd);
 
         new AlertDialog.Builder(this)
-                .setTitle("تنظیمات پیامک هشدار (SMS)")
+                .setTitle("تنظیمات پیامک و تماس خودکار")
                 .setView(l)
                 .setPositiveButton("ذخیره", (d, w) -> {
                     int sec = HubConfig.DEFAULT_SMS_COOLDOWN_SEC;

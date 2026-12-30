@@ -5,6 +5,7 @@ import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.IBinder;
 
@@ -204,25 +205,43 @@ public class AlarmService extends Service {
                 lastEventText = (testAlarm ? "تست هشدار در " : "هشدار حرکت در ") + t;
                 db.logEvent(testAlarm ? "TEST_ALARM" : "ALARM_TRIGGERED", lastMode, lastMotion ? "HIGH" : "LOW", "", "");
 
-                if (!testAlarm) {
-                    long now = System.currentTimeMillis();
-                    long cooldownMs = HubConfig.getSmsCooldownSec(this) * 1000L;
-                    if (now - lastSmsSentMs >= cooldownMs) {
-                        lastSmsSentMs = now;
-                        String msg = "VOLTEX SECURITY ALERT\n\n"
-                                + "هشدار امنیتی!\n"
-                                + "حرکت در محیط شناسایی شد.\n\n"
-                                + "Device: VOLTEX ALARM\n"
-                                + "Status: ARMED";
-                        int count = SmsDispatcher.sendAlertToAll(this, msg);
-                        lastSmsStatus = (count > 0) ? ("در حال ارسال به " + count + " شماره") : "شماره‌ای تنظیم نشده";
-                    }
+                long now = System.currentTimeMillis();
+                long cooldownMs = HubConfig.getSmsCooldownSec(this) * 1000L;
+                if (now - lastSmsSentMs >= cooldownMs || testAlarm) {
+                    lastSmsSentMs = now;
+                    String msg = testAlarm
+                            ? "VOLTEX TEST ALARM\n\nتست هشدار و تماس از پنل اصلی فعال شد.\nلغو/خاموش: 12 یا 15"
+                            : "VOLTEX SECURITY ALERT\n\nهشدار امنیتی! حرکت در محیط شناسایی شد.\nخاموش کردن هشدار: 15\nغیرفعال‌سازی: 12";
+                    int count = SmsDispatcher.sendAlertToAll(this, msg);
+                    lastSmsStatus = (count > 0) ? ("SMS به " + count + " شماره + تماس") : "شماره‌ای تنظیم نشده";
+
+                    // تماس خودکار ۳ ثانیه بعد از ارسال پیامک به شماره اول
+                    scheduleEmergencyCall(3000L);
                 }
             }
             prevAlarmActive = isAlarmNow;
             broadcastUpdate();
         } catch (Exception ignored) {
         }
+    }
+
+    private void scheduleEmergencyCall(long delayMs) {
+        final String phone1 = HubConfig.getPhone1(this);
+        if (!SmsDispatcher.isValidPhone(phone1)) {
+            return;
+        }
+        handler.postDelayed(() -> {
+            try {
+                Intent callIntent = new Intent(Intent.ACTION_CALL);
+                callIntent.setData(Uri.parse("tel:" + phone1));
+                callIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(callIntent);
+                db.logEvent("AUTO_CALL", lastMode, "-", "CALL_STARTED", phone1);
+                updateLastSmsStatus(this, "تماس با " + phone1);
+            } catch (Exception e) {
+                db.logEvent("AUTO_CALL_ERR", lastMode, "-", e.getMessage(), phone1);
+            }
+        }, delayMs);
     }
 
     private void broadcastUpdate() {

@@ -53,7 +53,6 @@ public class AlarmDbHelper extends SQLiteOpenHelper {
         cv.put("target", target);
         db.insert(TABLE, null, cv);
 
-        // نگهداری ۵۰۰ رویداد اخیر
         db.execSQL("DELETE FROM " + TABLE + " WHERE id NOT IN ("
                 + "SELECT id FROM " + TABLE + " ORDER BY id DESC LIMIT " + MAX_EVENTS + ")");
     }
@@ -70,7 +69,7 @@ public class AlarmDbHelper extends SQLiteOpenHelper {
                 String sms = c.getString(3);
                 String target = c.getString(4);
                 if (sms != null && !sms.isEmpty()) {
-                    line += "\nSMS: " + sms + (target != null && !target.isEmpty() ? " -> " + target : "");
+                    line += "\n" + sms + (target != null && !target.isEmpty() ? " -> " + target : "");
                 }
                 list.add(line);
             }
