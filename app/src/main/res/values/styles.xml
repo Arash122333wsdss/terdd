@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="VoltexTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg_main</item>
+        <item name="android:statusBarColor">@color/bg_main</item>
+        <item name="android:navigationBarColor">@color/bg_main</item>
+        <item name="android:colorPrimary">@color/voltex_red</item>
+        <item name="android:colorAccent">@color/voltex_yellow</item>
+        <item name="android:textColor">@color/text_white</item>
+    </style>
+</resources>

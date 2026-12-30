@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.voltex.hub'
+    compileSdk 33
+
+    defaultConfig {
+        applicationId "com.voltex.launcher"
+        minSdk 21
+        targetSdk 22
+        versionCode 4
+        versionName "3.0.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    // Pure Android SDK (zero heavy dependencies) for Lenovo Tab 2 A7-30HC (Android 5.0.1 / 1GB RAM)
+}

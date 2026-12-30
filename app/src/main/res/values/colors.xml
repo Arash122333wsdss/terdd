@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_main">#101116</color>
+    <color name="bg_panel">#1B1C23</color>
+    <color name="bg_card">#22242E</color>
+    <color name="border_panel">#30323D</color>
+    <color name="voltex_red">#E3262E</color>
+    <color name="voltex_red_dark">#A9181F</color>
+    <color name="voltex_yellow">#F5C400</color>
+    <color name="voltex_yellow_dark">#C49C00</color>
+    <color name="text_white">#F5F5F5</color>
+    <color name="text_secondary">#9FA4AE</color>
+    <color name="btn_dark">#2E313C</color>
+    <color name="status_ok">#44DC91</color>
+    <color name="light_on_bg">#332C1B</color>
+    <color name="light_on_border">#F5C400</color>
+    <color name="light_off_bg">#23252F</color>
+    <color name="light_off_border">#363945</color>
+    <color name="alarm_banner_bg">#3A161A</color>
+</resources>
